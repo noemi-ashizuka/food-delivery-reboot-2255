@@ -1,22 +1,13 @@
-class CustomerView
-  def display(customers)
-    customers.each_with_index do |customer, index|
-      puts "#{index + 1} - #{customer.name} - #{customer.address}"
+require_relative 'base_view'
+
+class CustomerView < BaseView
+  def display(customers) # an array of instances
+    if customers.any?
+      customers.each_with_index do |customer, index|
+        puts "#{index + 1}. #{customer.name} - #{customer.address}"
+      end
+    else
+      puts "No customers yet ☹️"
     end
-  end
-
-  # def ask_for_name
-  #   puts "What's the name?"
-  #   gets.chomp
-  # end
-
-  # def ask_for_price
-  #   puts "What's the price?"
-  #   gets.chomp
-  # end
-
-  def ask_for(thing)
-    puts "What's the #{thing}?"
-    gets.chomp
   end
 end
